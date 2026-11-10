@@ -72,3 +72,8 @@ def cargar_herramientas(inventario):
                 print(f"Error: {error} Intenta nuevamente \n")
         # si no se ha capturado ningun error, se agrega la herramienta.
         inventario.append({"herramienta": nombre, "cantidad": cargar_cantidad})
+    print("Herramientas cargadas:\n")
+    for item in range(len(inventario)):
+        nombre_herramienta = inventario[item]["herramienta"]
+        cantidad_herramienta = inventario[item]["cantidad"]
+        print(f"{nombre_herramienta} = {cantidad_herramienta}\n")

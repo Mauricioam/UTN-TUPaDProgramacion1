@@ -11,4 +11,4 @@ def visualizar_inventario(inventario):
             print(f"{nombre_herramienta} = {cantidad_herramienta}\n")
 
     except ValueError as error:
-        print(print(f"Error: {error}\n"))   
+        print(f"Error: {error}\n")

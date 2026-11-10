@@ -6,9 +6,10 @@ import alta_nuevo_producto as fn_5
 import venta_ingreso_stock as fn_6
 def sistema_control_stock():
     inventario = []
-
+    print("\n")
     print("==== CONTROL DE STOCK ====\n")
     while True:
+        print("\n")
         print("1. Cargar inventario inicial")
         print("2. Visualizar inventario")
         print("3. Consulta stock")
@@ -16,9 +17,12 @@ def sistema_control_stock():
         print("5. Alta nuevo producto")
         print("6. Actualización de stock (venta/ingreso)")
         print("7. Salir")
+        print("\n")
         try:
-            opcion_usuario = input("Ingrese una opción del menu: ")
+            opcion_usuario = input("Ingrese una opción del menu:  ")
+            print("\n")
 
+            opcion_usuario = opcion_usuario.strip()
             if not len(opcion_usuario):
                 raise ValueError("No has ingresado nada")
 
@@ -27,8 +31,8 @@ def sistema_control_stock():
 
             opcion_usuario = int(opcion_usuario)
 
-            if not opcion_usuario > 0 and not opcion_usuario < 8:
-                raise ValueError("Fuera de rango. Opciones del menu del 1 al 7")
+            if opcion_usuario < 1 or opcion_usuario > 7:
+                raise ValueError("Opción fuera de rango (1 a 7).")
             
             # estructura de selección de opciones 
             match opcion_usuario:
