@@ -1,22 +1,25 @@
 
 def consulta_stock(inventario):
+    # se hace comparación de la entrada del usuario con lo q tenemos en herramientas.
+    # no retorna nada
     print("==== CONSULTA DE STOCK =====\n")
+    #validación caso no tengamos herramientas.
     if not len(inventario):
-        raise ValueError("No se tiene cargada ninguna herramienta.")
+        print("No se tiene cargada ninguna herramienta.")
+        return
 
-    consulta_herramienta = input("Ingresa nombre de herramienta a consultar: ")
-    consulta_herramienta = consulta_herramienta.strip()
+    consulta_herramienta = input("Ingresa nombre de herramienta a consultar: ").strip()
+    
 
     if not len(consulta_herramienta):
         raise ValueError("No ingresaste ningún nombre")
+        
 
-    if not consulta_herramienta.isalpha():
-        raise ValueError("El nombre no debe contener números. Solo letras.")
 
-    for itm in range(len(inventario)):
-        if inventario[itm]["herramienta"].lower() == consulta_herramienta.lower():
-            print(f"{inventario[itm]["herramienta"]} = {inventario[itm]["cantidad"]}")
-            break
-        else:    
-            print(f"El artículo {consulta_herramienta} no esta disponible.")
-            break
+    for item in inventario:
+        if item["herramienta"].lower() == consulta_herramienta.lower():
+            print(f"{item["herramienta"]} = {item["cantidad"]}")
+            return
+
+    print(f"El artículo {consulta_herramienta} no esta disponible.")
+
