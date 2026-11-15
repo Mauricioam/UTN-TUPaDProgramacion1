@@ -1,10 +1,10 @@
 def visualizar_inventario(inventario):
 
+    print("===== STOCK ACTUAL =====\n")
     if(not len(inventario)):
         print("No se tiene ningun elemento en la lista.")
-    print("===== STOCK ACTUAL =====\n")
-    for item in range(len(inventario)):
-        nombre_herramienta = inventario[item]["herramienta"]
-        cantidad_herramienta = inventario[item]["cantidad"]
-        print(f"{nombre_herramienta} = {cantidad_herramienta}\n")
+        return
+    
+    for item in inventario:
+        print(f"{item["herramienta"]}: {item["cantidad"]} unidades")
 
