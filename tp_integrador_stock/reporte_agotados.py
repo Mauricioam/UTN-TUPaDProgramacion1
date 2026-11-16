@@ -1,19 +1,18 @@
 def reporte_agotados(inventario):
-    lista_agotados = []
-    try:
-        if not len(inventario):
-            raise ValueError("El inventario esta vacio")
+    print("===== REPORTE DE AGOTADOS ======\n")
 
-        for itm in range(len(inventario)):
-            if inventario[itm]["cantidad"] == 0:
-                lista_agotados.append(inventario[itm]["herramienta"])
+    # reporta de herramientas que tienen cantidad 0
+    if not len(inventario):
+        print("No se tiene ningun elemento en la lista.")
+        return
+    hay_agotados = False
+    
+    for item in inventario:
+        if item["cantidad"] == 0:
+            print(f"{item["herramienta"]}\n")
+            hay_agotados = True
 
-        if not len(lista_agotados):
-            print("Níngun producto esta agotado actualmente.")
-            return
-        print("===== LISTA DE AGOTADOS ======\n")
-        for art in range(len(lista_agotados)):
-            print(f"{art + 1} : {lista_agotados[art]}")
-
-    except ValueError as err:
-        print(f"Error: {err}")
+    if not hay_agotados:
+        print("Sin items agotados")
+    
+            
