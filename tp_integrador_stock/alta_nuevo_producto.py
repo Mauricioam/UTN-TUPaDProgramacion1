@@ -7,12 +7,12 @@ def alta_nuevo_producto(inventario):
     if not len(nuevo_nombre):
         raise ValueError("No ingresaste ningún nombre")
 
-    if not nuevo_nombre.isalpha():
-        raise ValueError("El nombre no debe contener números. Solo letras.")
+
 # validación para evitar nombre duplicado
-    for n in range(len(inventario)):
-        if inventario[n]["herramientas"] == nuevo_nombre.lower():
-            raise ValueError("El artículo ya esta en el inventario.")
+    for n in inventario:
+        if n["herramienta"] == nuevo_nombre.lower():
+            print("El artículo ya esta en el inventario.")
+            return
     cantidad_producto = input(f"Ingresa la cantidad para producto {nuevo_nombre}: ")
 
     if not len(cantidad_producto):
