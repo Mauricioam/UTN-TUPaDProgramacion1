@@ -11,14 +11,14 @@ def alta_nuevo_producto(inventario):
 # validación para evitar nombre duplicado
     for n in inventario:
         if n["herramienta"].lower() == nuevo_nombre.lower():
-            print("El artículo ya esta en el inventario.")
-            return
+            raise ValueError("El artículo ya esta en el inventario.")
+
     
     try:
         cantidad_producto = int(input(f"Ingresa la cantidad para producto {nuevo_nombre}: "))
 
     except ValueError:
-        raise("La cantidad debe ser número entero")
+        raise ValueError("La cantidad debe ser número entero")
 
     if cantidad_producto < 0:
         raise ValueError("El número debe ser mayor o igual que 0")
