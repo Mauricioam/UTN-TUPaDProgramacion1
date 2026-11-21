@@ -1,3 +1,5 @@
+import  fn_validaciones as fn_validar
+
 def venta_ingreso_stock(inventario):
     # debe ingresar reposición de mercaderia
     # debe disminuir stock por venta
@@ -50,7 +52,7 @@ def venta_ingreso_stock(inventario):
                 if  producto["cantidad"] == 0:
                     raise ValueError("No hay stock suficiente")
 
-                unidades_vendidas = pedir_unidades()
+                unidades_vendidas = fn_validar.pedir_unidades()
 
 
                 if unidades_vendidas > producto["cantidad"]:
@@ -61,7 +63,7 @@ def venta_ingreso_stock(inventario):
                 print(f"Registrado venta de {producto["herramienta"]} cantidad: {unidades_vendidas}. Stock: {producto["cantidad"]}")
 
             case 2:
-                unidades_ingreso = pedir_unidades()
+                unidades_ingreso = fn_validar.pedir_unidades()
 
 
                 unidades_ingreso = int(unidades_ingreso)
