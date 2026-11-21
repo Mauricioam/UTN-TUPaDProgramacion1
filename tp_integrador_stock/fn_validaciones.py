@@ -1,8 +1,8 @@
-def pedir_unidades():
+def pedir_unidades(texto_solicitud):
     try:
-        unidades = int(input("Unidades del movimiento: "))
+        unidades = int(input(texto_solicitud))
     except ValueError:
-        raise ValueError("Las unidades deben ser un número entero.")
+        raise ValueError("El ingreso debe ser un número entero.")
 
     if unidades <= 0:
         raise ValueError("Las unidades deben ser mayores que 0.")

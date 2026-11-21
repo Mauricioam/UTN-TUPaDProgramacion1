@@ -1,81 +1,60 @@
-import  fn_validaciones as fn_validar
+import fn_validaciones as fn_validar
+
 
 def venta_ingreso_stock(inventario):
-    # debe ingresar reposición de mercaderia
-    # debe disminuir stock por venta
-    # no retorna nada. Actualiza lista de argumento inventario
+    # Venta: disminuye el stock. Ingreso: aumenta el stock (reposición).
+    # No retorna nada: modifica directamente la lista inventario.
 
-    #verificamos si inventario tiene algo
-    if(not len(inventario)):
-        print("No se tiene ningun elemento en la lista.")
+    # 1. Sin herramientas cargadas (caso informativo)
+    if not len(inventario):
+        print("Todavía no hay herramientas cargadas.")
         return
-    
-    try:
 
-        print("===== VENTA/INGRESO DE STOCK =====")        
+    print("===== VENTA/INGRESO DE STOCK =====")
 
-        nombre_ingresado = input("Ingresa nombre de la herramienta: ")
+    # 2. Pedir y validar el nombre (strip antes de comprobar si está vacío)
+    nombre_ingresado = input("Ingresa nombre de la herramienta: ").strip()
 
-        if not len(nombre_ingresado):
-            raise ValueError("No has ingresado ninún nombre")
+    if not len(nombre_ingresado):
+        raise ValueError("No has ingresado ningún nombre.")
 
+    # 3. Comprobar que la herramienta exista (caso informativo)
+    producto = None
+    for itm in inventario:
+        if nombre_ingresado.lower() == itm["herramienta"].lower():
+            producto = itm
+            break
 
-        # vamos a colocar en lower y sacar espacios con strip() ya que todo ingreso esta realizado asi.
-        nombre_ingresado = nombre_ingresado.strip().lower()
+    if producto is None:
+        print(f"La herramienta '{nombre_ingresado}' no existe.")
+        return
 
+    # 4. Tipo de movimiento: solo 1 o 2, comparado como texto
+    print("==== INGRESE TIPO DE OPERACIÓN ====")
+    print("1: VENTA")
+    print("2: INGRESO\n")
 
-        # buscamos la herramienta solo si la encuentra avanzamos.
-        producto = None
-        for itm in inventario:
-            if nombre_ingresado.lower() == itm["herramienta"].lower():
-                producto = itm
+    tipo = input("Ingrese su selección: ").strip()
 
-        
-        if producto == None:  raise ValueError(f"La herramienta {nombre_ingresado} no existe")
-        
-        # aqui empezaremos el menu de operaciones
-        print("==== INGRESE TIPO DE OPERACIÓN ====")
-        print("1: VENTA")
-        print("2: INGRESO\n")
-        # todas las opciones se validan
-        
-        try:
-            opcion_usuario = int(input("Ingrese su selección: "))
-        except ValueError:
-            raise ValueError("Debe ser un número entero.")
+    if tipo != "1" and tipo != "2":
+        print("Tipo de movimiento inválido. Elija 1 (venta) o 2 (ingreso).")
+        return
 
-        if not opcion_usuario == 1 and not opcion_usuario == 2:
-            raise ValueError("Opción inválida.")
+    # 5, 6 y 7. Unidades, stock suficiente y modificación del stock
+    match tipo:
+        case "1":
+            unidades_vendidas = fn_validar.pedir_unidades("Ingresar unidades vendidas: ")
 
-        match opcion_usuario:
-            case 1:
-                if  producto["cantidad"] == 0:
-                    raise ValueError("No hay stock suficiente")
+            if unidades_vendidas > producto["cantidad"]:
+                raise ValueError(
+                    f"Supera el stock de {producto['herramienta']}. Stock: {producto['cantidad']}"
+                )
 
-                unidades_vendidas = fn_validar.pedir_unidades()
+            producto["cantidad"] -= unidades_vendidas
+            print(f"Registrado venta de {producto['herramienta']} cantidad: {unidades_vendidas}. Stock: {producto['cantidad']}")
 
+        case "2":
+            unidades_ingreso = fn_validar.pedir_unidades("Ingresar unidades de ingreso: ")
 
-                if unidades_vendidas > producto["cantidad"]:
-                    raise ValueError(f"Supera el stock de {producto["herramienta"]}. Stock: {producto["cantidad"]} ")
-
-                producto["cantidad"] -= unidades_vendidas
-
-                print(f"Registrado venta de {producto["herramienta"]} cantidad: {unidades_vendidas}. Stock: {producto["cantidad"]}")
-
-            case 2:
-                unidades_ingreso = fn_validar.pedir_unidades()
-
-
-                unidades_ingreso = int(unidades_ingreso)
-
-                if unidades_ingreso <= 0:
-                    raise ValueError("Las unidades de ingreso no puede ser 0 o negativos.")
-
-                producto["cantidad"] += unidades_ingreso
-
-                print(f"Registrado ingreso stock: item {producto["herramienta"]} cantidad ingresada: {unidades_ingreso}. Stock actual: {producto["cantidad"]}")
-
-
-
-    except ValueError as err:
-        print(f"Error: {err}")
+            producto["cantidad"] += unidades_ingreso
+            print(f"Registrado ingreso de {producto['herramienta']} cantidad: {unidades_ingreso}. Stock actual: {producto['cantidad']}")
