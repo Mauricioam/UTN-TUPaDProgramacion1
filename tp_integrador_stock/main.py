@@ -46,8 +46,6 @@ def main():
                 case 7:
                     print("Has elegido salir\n")
                     break
-                case _:
-                    pass
             
             
         except ValueError as error:

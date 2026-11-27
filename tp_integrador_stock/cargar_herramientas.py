@@ -30,8 +30,8 @@ def cargar_herramientas(inventario):
                 if not len(nombre):
                     raise ValueError("Debe ingresar un nombre válido")
 
-                if not nombre.isalpha():
-                    raise ValueError("Solo ingresar letras")
+                if nombre.isnumeric():
+                    raise ValueError("El nombre no solo puede contener números")
 
 
                 # validar si nombre existe. Sacar afuera a una función
